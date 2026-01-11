@@ -9,7 +9,7 @@ React/Next.js frontend for the Product Management application.
    npm install
    ```
 
-2. Create a `.env.local` file with the backend API URL:
+2. Create a `.env` file based on `.env.example` file with the backend API URL:
    ```
    NEXT_PUBLIC_API_URL=http://localhost:5000
    ```
