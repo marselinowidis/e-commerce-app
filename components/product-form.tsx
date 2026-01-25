@@ -13,6 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import type { Product, ProductFormData } from "@/lib/types"
 import { toast } from "sonner"
 import { api } from "@/lib/api"
+import { logEvent } from "@/lib/analytics"
 
 interface ProductFormProps {
   product?: Product
@@ -59,6 +60,13 @@ export function ProductForm({ product, mode }: ProductFormProps) {
         const data = await response.json()
         throw new Error(data.error || "Failed to save product")
       }
+
+      // Log analytics event
+      logEvent(
+        "Product",
+        mode === "create" ? "Create" : "Update",
+        formData.name
+      )
 
       toast.success(mode === "create" ? "Product created successfully!" : "Product updated successfully!")
       router.push(`/products/${mode === "create" ? (await response.json())._id : product?._id}`)

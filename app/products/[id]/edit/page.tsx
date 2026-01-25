@@ -5,6 +5,7 @@ import { useParams } from "next/navigation"
 import { Loader2, AlertCircle } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { ProductForm } from "@/components/product-form"
+import { ProtectedRoute } from "@/components/protected-route"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import type { Product } from "@/lib/types"
 import { api } from "@/lib/api"
@@ -35,19 +36,20 @@ export default function EditProductPage() {
   }, [params.id])
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
+    <ProtectedRoute>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
 
-      <main className="flex-1 container mx-auto px-4 py-8">
-        {loading ? (
-          <div className="flex items-center justify-center py-24">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <span className="ml-2 text-muted-foreground">Loading product...</span>
-          </div>
-        ) : error ? (
-          <Alert variant="destructive" className="max-w-lg mx-auto">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Error</AlertTitle>
+        <main className="flex-1 container mx-auto px-4 py-8">
+          {loading ? (
+            <div className="flex items-center justify-center py-24">
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <span className="ml-2 text-muted-foreground">Loading product...</span>
+            </div>
+          ) : error ? (
+            <Alert variant="destructive" className="max-w-lg mx-auto">
+              <AlertCircle className="h-4 w-4" />
+              <AlertTitle>Error</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         ) : product ? (
@@ -55,5 +57,6 @@ export default function EditProductPage() {
         ) : null}
       </main>
     </div>
+    </ProtectedRoute>
   )
 }
